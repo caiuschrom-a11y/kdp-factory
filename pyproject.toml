@@ -1,0 +1,17 @@
+[project]
+name = "kdp-factory"
+version = "0.1.0"
+description = "Low-content KDP book factory. Qwen-generated journals, prompt books, coloring books, ESL workbooks. Bulk-publish under multiple pen names on Amazon KDP."
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=1.55.0", "click>=8.1.0", "pydantic>=2.9.0",
+    "reportlab>=4.2.0", "Pillow>=11.0.0", "pyyaml>=6.0.0", "tenacity>=9.0.0",
+]
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+[project.scripts]
+kdp = "src.cli:cli"
